@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    /* Container */
+    .listings-container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px;
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    /* Heading */
+    .listings-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 32px;
+        font-weight: 700;
+        color: #333;
+    }
+
+    /* Search form */
+    .search-form {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 30px;
+        gap: 10px;
+    }
+
+    .search-form input {
+        width: 300px;
+        padding: 12px 15px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        transition: 0.3s ease;
+    }
+
+    .search-form input:focus {
+        border-color: #4e73df;
+        box-shadow: 0 0 6px rgba(78, 115, 223, 0.4);
+        outline: none;
+    }
+
+    .search-form button {
+        padding: 12px 20px;
+        border: none;
+        background: #4e73df;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    .search-form button:hover {
+        background: #224abe;
+    }
+
+    /* Listings Grid */
+    .listings-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    /* Card */
+    .listing-card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .listing-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .listing-card h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+        color: #4e73df;
+    }
+
+    .listing-card p {
+        margin: 5px 0;
+        color: #555;
+        font-size: 14px;
+    }
+
+    .listing-card .price {
+        font-weight: 700;
+        font-size: 16px;
+        color: #333;
+    }
+
+    .listing-card a {
+        text-decoration: none;
+        color: #4e73df;
+        font-weight: 600;
+    }
+
+    /* Empty state */
+    .no-listings {
+        text-align: center;
+        font-size: 18px;
+        color: #777;
+        margin-top: 30px;
+    }
+</style>
+
+<div class="listings-container">
+    <h2>Available Listings</h2>
+
+    <!-- Search Bar -->
+    <form method="get" class="search-form">
+        <input type="text" name="q" value="{{ q }}" placeholder="Search listings...">
+        <button type="submit">Search</button>
+    </form>
+
+    <!-- Listings Grid -->
+    {% if listings %}
+    <div class="listings-grid">
+        {% for l in listings %}
+        <div class="listing-card">
+            <h3><a href="{% url 'listings:detail' l.pk %}">{{ l.title }}</a></h3>
+            <p class="price">${{ l.price }}</p>
+            <p>Location: {{ l.location }}</p>
+            <p>By: {{ l.seller.username }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="no-listings">No listings found.</div>
+    {% endif %}
+</div>
+{% endblock %}

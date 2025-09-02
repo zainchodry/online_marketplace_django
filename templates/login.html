@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    /* Container */
+    .login-container {
+        max-width: 450px;
+        margin: 50px auto;
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 35px 40px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    /* Heading */
+    .login-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 28px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    /* Form fields */
+    .login-container .form-group {
+        margin-bottom: 18px;
+    }
+
+    .login-container label {
+        font-weight: 500;
+        margin-bottom: 8px;
+        display: block;
+        font-size: 14px;
+        color: #444;
+    }
+
+    .login-container input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+        transition: all 0.3s ease;
+    }
+
+    .login-container input:focus {
+        border-color: #4e73df;
+        box-shadow: 0 0 6px rgba(78, 115, 223, 0.4);
+        outline: none;
+    }
+
+    /* Error message */
+    .login-container small.text-danger {
+        font-size: 13px;
+        display: block;
+        margin-top: 5px;
+    }
+
+    /* Buttons */
+    .login-container .btn {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .login-container .btn-outline-primary {
+        background: #eaf1ff;
+        color: #0d6efd;
+        border: 1px solid #0d6efd;
+    }
+
+    .login-container .btn-outline-primary:hover {
+        background: #0d6efd;
+        color: #fff;
+    }
+
+    .login-container .btn-outline-success {
+        background: #e9fbe9;
+        color: #198754;
+        border: 1px solid #198754;
+    }
+
+    .login-container .btn-outline-success:hover {
+        background: #198754;
+        color: #fff;
+    }
+
+    /* Extra links */
+    .extra-links {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 14px;
+    }
+
+    .extra-links p {
+        margin-bottom: 8px;
+    }
+
+    .extra-links a {
+        text-decoration: none;
+        color: #0d6efd;
+        font-weight: 500;
+    }
+
+    .extra-links a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="login-container">
+    <h2>Login</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% for fm in form %}
+        <div class="form-group">
+            {{ fm.label_tag }}
+            {{ fm }}
+            <small class="text-danger">{{ fm.errors|striptags }}</small>
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-outline-primary">Login</button>
+
+        <div class="extra-links">
+            <p>
+                Don't have an account? 
+                <a href="{% url 'accounts:register' %}">Register</a>
+            </p>
+        </div>
+    </form>
+</div>
+{% endblock %}

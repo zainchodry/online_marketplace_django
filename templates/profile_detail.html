@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+.profile-card {
+    max-width: 600px;
+    margin: 50px auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+.profile-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid #4e73df;
+}
+.profile-card h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.profile-card p {
+    color: #666;
+    margin-bottom: 10px;
+}
+.profile-card .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #4e73df;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-top: 15px;
+}
+.profile-card .btn:hover {
+    background: #224abe;
+}
+</style>
+
+<div class="profile-card">
+    {% if profile.avatar %}
+        <img src="{{ profile.avatar.url }}" alt="Avatar">
+    {% else %}
+        <img src="https://via.placeholder.com/120" alt="Default Avatar">
+    {% endif %}
+
+    <h2>{{ profile.user.username }}</h2>
+    <p><strong>Email:</strong> {{ profile.user.email }}</p>
+    <p><strong>Phone:</strong> {{ profile.phone }}</p>
+    <p><strong>City:</strong> {{ profile.city }}</p>
+    <p><strong>Bio:</strong> {{ profile.bio }}</p>
+    <a href="{% url 'accounts:edit_profile' %}" class="btn">Edit Profile</a>
+</div>
+{% endblock %}

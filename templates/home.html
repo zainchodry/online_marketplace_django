@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5 listings-container">
+  <h2 class="mb-4 text-center listings-heading">✨ Latest Listings</h2>
+  
+  <div class="row">
+    {% for l in listings %}
+      <div class="col-md-4 mb-4">
+        <div class="card listing-card h-100">
+          {% if l.listingimage_set.first %}
+            <img src="{{ l.listingimage_set.first.image.url }}" class="card-img-top listing-img" alt="{{ l.title }}">
+          {% else %}
+            <img src="https://via.placeholder.com/300x200.png?text=No+Image" class="card-img-top listing-img" alt="No Image">
+          {% endif %}
+          
+          <div class="card-body">
+            <h5 class="card-title">{{ l.title }}</h5>
+            <p class="card-text description">{{ l.description|truncatewords:15 }}</p>
+            <p class="price">💲{{ l.price }}</p>
+            <a href="{% url 'listings:detail' l.pk %}" class="btn btn-view">View Details</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-center text-muted">No listings available yet 🚀</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* Heading */
+  .listings-heading {
+    font-weight: bold;
+    color: #0077cc;
+    letter-spacing: 1px;
+  }
+
+  /* Card Styling */
+  .listing-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  }
+  .listing-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Image */
+  .listing-img {
+    height: 200px;
+    object-fit: cover;
+  }
+
+  /* Text */
+  .card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #333;
+  }
+  .description {
+    font-size: 0.9rem;
+    color: #666;
+    min-height: 45px;
+  }
+
+  /* Price */
+  .price {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #28a745;
+  }
+
+  /* Button */
+  .btn-view {
+    display: block;
+    text-align: center;
+    background: linear-gradient(135deg, #007bff, #00c6ff);
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 25px;
+    padding: 8px 15px;
+    transition: background 0.3s ease;
+  }
+  .btn-view:hover {
+    background: linear-gradient(135deg, #0056b3, #0099cc);
+    text-decoration: none;
+    color: #fff;
+  }
+</style>
+{% endblock %}

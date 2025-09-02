@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    .create-listing-container {
+        max-width: 700px;
+        margin: 50px auto;
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 35px 40px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    .create-listing-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 28px;
+        font-weight: 700;
+        color: #333;
+    }
+
+    /* Form fields */
+    .create-listing-container form p {
+        margin-bottom: 18px;
+    }
+
+    .create-listing-container label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #444;
+    }
+
+    .create-listing-container input[type="text"],
+    .create-listing-container input[type="number"],
+    .create-listing-container select,
+    .create-listing-container textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 15px;
+        outline: none;
+        transition: all 0.3s ease;
+        margin-bottom: 15px;
+    }
+
+    .create-listing-container input:focus,
+    .create-listing-container textarea:focus,
+    .create-listing-container select:focus {
+        border-color: #4e73df;
+        box-shadow: 0 0 6px rgba(78, 115, 223, 0.4);
+    }
+
+    /* File input */
+    .file-input {
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    .file-input input {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        width: 100%;
+        background: #f8f9fa;
+    }
+
+    /* Submit button */
+    .create-listing-container button {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: 600;
+        background: linear-gradient(135deg, #4e73df, #224abe);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .create-listing-container button:hover {
+        background: linear-gradient(135deg, #224abe, #4e73df);
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+        .create-listing-container {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="create-listing-container">
+    <h2>Create a New Listing</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div class="file-input">
+            <label for="images">Images (multiple allowed):</label>
+            <input type="file" name="images" multiple>
+        </div>
+
+        <button type="submit">Publish Listing</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="chat-container">
+  <h2 class="chat-header">Chat with {{ other.username }}</h2>
+  
+  <div class="chat-box" id="chat-box">
+    {% for m in messages %}
+      <div class="message {% if m.sender == user %}sent{% else %}received{% endif %}">
+        <p class="message-content">{{ m.content }}</p>
+        <small class="message-meta">{{ m.sender.username }} • {{ m.created_at|date:"H:i" }}</small>
+      </div>
+    {% empty %}
+      <p class="no-messages">No messages yet. Start the conversation!</p>
+    {% endfor %}
+  </div>
+  
+  <form method="post" class="chat-form">{% csrf_token %}
+    <textarea name="message" class="chat-input" placeholder="Type your message..." rows="3" required></textarea>
+    <button class="chat-btn" type="submit">Send</button>
+  </form>
+</div>
+
+<style>
+/* Chat Container */
+.chat-container {
+  max-width: 600px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* Header */
+.chat-header {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+/* Chat Box */
+.chat-box {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+  background: #f8f9fa;
+  max-height: 350px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Messages */
+.message {
+  padding: 10px 15px;
+  border-radius: 18px;
+  max-width: 75%;
+  font-size: 14px;
+  position: relative;
+  word-wrap: break-word;
+}
+
+.message.sent {
+  background: #007bff;
+  color: #fff;
+  align-self: flex-end;
+  border-bottom-right-radius: 0;
+}
+
+.message.received {
+  background: #e9ecef;
+  color: #333;
+  align-self: flex-start;
+  border-bottom-left-radius: 0;
+}
+
+.message-content {
+  margin: 0;
+}
+
+.message-meta {
+  display: block;
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 5px;
+  text-align: right;
+}
+
+/* No Messages */
+.no-messages {
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+}
+
+/* Form */
+.chat-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-input {
+  resize: none;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.chat-input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 4px rgba(0, 123, 255, 0.4);
+}
+
+.chat-btn {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.chat-btn:hover {
+  background: #0056b3;
+}
+</style>
+{% endblock %}
